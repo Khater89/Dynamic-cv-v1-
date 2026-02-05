@@ -1,0 +1,273 @@
+:root{
+  --canada-red:#D52B1E;
+  --canada-red2:#b81f15;
+  --bg:#f7f7f8;
+  --card:#ffffff;
+  --line:#e5e7eb;
+  --text:#111827;
+  --muted:#6b7280;
+  --shadow: 0 10px 30px rgba(17,24,39,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background: linear-gradient(90deg, rgba(213,43,30,.10) 0 12%, #fff 12% 88%, rgba(213,43,30,.10) 88% 100%);
+}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;background:var(--card);
+  border-bottom:4px solid var(--canada-red);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.title{font-weight:900}
+.subtitle{color:var(--muted);font-size:12px;margin-top:2px}
+button{
+  padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);cursor:pointer
+}
+button:hover{background:#fafafa}
+button.primary{background:var(--canada-red);border-color:var(--canada-red);color:#fff}
+button.primary:hover{background:var(--canada-red2)}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:12px;padding:12px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:12px;
+}
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.content{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:12px}
+.small{font-size:12px}
+textarea{
+  width:100%;min-height:140px;resize:vertical;
+  padding:10px;border-radius:14px;border:1px solid var(--line);font-family:inherit
+}
+input{
+  width:100%;padding:10px;border-radius:14px;border:1px solid var(--line);
+}
+#tabs{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.tabBtn{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px;border-radius:14px;border:1px solid var(--line);
+  background:#fff;text-align:left
+}
+.tabBtn.active{
+  border-color:rgba(213,43,30,.55);
+  box-shadow:0 0 0 3px rgba(213,43,30,.12);
+}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.name{font-size:18px;font-weight:900}
+.pill{
+  border:1px solid rgba(213,43,30,.5);
+  background:rgba(213,43,30,.06);
+  color:var(--canada-red);
+  padding:8px 10px;border-radius:999px;font-size:12px
+}
+.para{margin:0;line-height:1.45}
+.chips span{
+  display:inline-block;padding:6px 10px;border:1px solid var(--line);
+  border-radius:999px;margin:4px;font-size:12px;background:#fff
+}
+.item{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+  margin:10px 0;
+  background:#fff
+}
+.itemHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.itemTitle{font-weight:900}
+.itemMeta{color:var(--muted);font-size:12px}
+ul{margin:8px 0 0 0;padding-left:18px}
+.line{
+  padding:10px;border-radius:14px;border:1px solid var(--line);
+  margin-top:8px;background:#fff
+}
+.line.relevant{
+  border-color:rgba(213,43,30,.45);
+  box-shadow:0 0 0 3px rgba(213,43,30,.10);
+}
+.footer{padding:4px 2px}
+
+/* Print (Issue PDF) */
+@media print{
+  body{background:#fff}
+  .sidebar, .topbar{display:none !important}
+  .layout{grid-template-columns:1fr}
+  .card{box-shadow:none}
+}
+@media (max-width: 900px){.layout{grid-template-columns:1fr}}
+
+
+/* Branch buttons */
+.branchBtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;margin:8px 0;font-weight:800}
+.branchBtn.active{border-color:var(--canada-red);box-shadow:0 0 0 3px rgba(213,43,30,.12)}
+.branchBtn .muted{font-weight:600}
+
+/* Certificate gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width: 980px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.gItem{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.gItem img{width:100%;height:170px;object-fit:cover;display:block}
+.gItem .cap{padding:8px 10px;font-size:12px;color:var(--muted)}
+@media print{#branchesCard,#certGalleryCard,textarea#jd,input#search,.sidebar{display:none !important} .layout{display:block} .content{max-width:none}}
+
+#links a{ color: var(--red); text-decoration:none; font-weight:700; }
+#links a:hover{ text-decoration:underline; }
+
+
+/* Modal (Branch picker) */
+.modal{ position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; }
+.modal.hidden{ display:none; }
+.modalBackdrop{ position:absolute; inset:0; background:rgba(0,0,0,.45); }
+.modalPanel{
+  position:relative;
+  width:min(720px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  overflow:auto;
+  background:#fff;
+  border-radius:18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+  border:1px solid rgba(0,0,0,.08);
+}
+.modalHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+.modalTitle{ font-weight:900; font-size:18px; }
+.iconBtn{
+  width:36px; height:36px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,.12);
+  background:#fff;
+  cursor:pointer;
+  font-size:20px;
+  line-height:1;
+}
+.iconBtn:hover{ background:rgba(0,0,0,.04); }
+.modalBody{ padding:14px 16px 18px 16px; }
+.modalGrid{
+  display:grid;
+  grid-template-columns: repeat( auto-fit, minmax(220px, 1fr) );
+  gap:10px;
+}
+.modalChoice{
+  text-align:left;
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(0,0,0,.12);
+  background:#fff;
+  cursor:pointer;
+  transition: transform .05s ease, background .15s ease, border-color .15s ease;
+}
+.modalChoice:hover{ background:rgba(220,0,0,.04); border-color: rgba(220,0,0,.28); }
+.modalChoice.active{ border-color: rgba(220,0,0,.55); background:rgba(220,0,0,.06); }
+.modalChoice .cTitle{ font-weight:900; }
+.modalChoice .cSub{ margin-top:4px; }
+
+/* Ghost button */
+button.ghost{
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(0,0,0,.12);
+  color: #111;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 800;
+}
+button.ghost:hover{ background: rgba(255,255,255,1); border-color: rgba(220,0,0,.35); }
+
+/* Merge list */
+.mergeList{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.mergeGroup{
+  border:1px solid rgba(0,0,0,.10);
+  border-radius:14px;
+  padding:10px;
+  background: rgba(255,255,255,.85);
+}
+.mergeGroupTitle{
+  font-weight:900;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.mergeItems{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap:8px;
+}
+.mergeItem{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  border:1px solid rgba(0,0,0,.10);
+  border-radius:12px;
+  padding:10px;
+  background:#fff;
+}
+.mergeItem input{ margin-top:3px; transform: scale(1.05); }
+.mergeItem .miTitle{ font-weight:900; }
+.mergeItem .miSub{ margin-top:2px; }
+
+
+/* Merge editor (reorder + edit dates) */
+.mergeEditList{ display:flex; flex-direction:column; gap:10px; }
+.mergeExpRow{
+  display:grid;
+  grid-template-columns: 1fr minmax(220px, 280px) auto;
+  gap:10px;
+  align-items:center;
+  border:1px solid rgba(0,0,0,.10);
+  background:#fff;
+  border-radius:14px;
+  padding:10px;
+}
+.mergeExpRow .mTitle{ font-weight:900; }
+.mergeExpRow .mSub{ margin-top:3px; }
+.mergeDateInput{
+  width:100%;
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:12px;
+  padding:10px 10px;
+  font-weight:800;
+}
+.mergeBtns{ display:flex; gap:8px; }
+button.mini{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.12);
+  background:#fff;
+  cursor:pointer;
+  font-weight:900;
+}
+button.mini:hover{ background:rgba(220,0,0,.05); border-color: rgba(220,0,0,.30); }
+@media (max-width: 880px){
+  .mergeExpRow{ grid-template-columns: 1fr; }
+  .mergeBtns{ justify-content:flex-start; }
+}
+
+
+/* Print: hide builder/controls */
+@media print{
+  #mergeEditCard{ display:none !important; }
+  #mergeModal, #branchModal{ display:none !important; }
+  #btnMerge, #btnExitMerge{ display:none !important; }
+}
+
+@media print{ #pill{ display:none !important; } }
